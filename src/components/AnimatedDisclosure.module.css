@@ -1,0 +1,233 @@
+.disclosure {
+  --disclosure-gold: #ad8446;
+
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+/* Full-width toggle */
+
+.trigger {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: 76px;
+  overflow: hidden;
+  padding: 18px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--brand);
+  text-align: left;
+}
+
+/* Hidden geometric detail behind the toggle. */
+.trigger::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none'%3E%3Cg stroke='%23AD8446' stroke-width='.85'%3E%3Cpath d='M32 7 39 17 51 13 47 25 57 32 47 39 51 51 39 47 32 57 25 47 13 51 17 39 7 32 17 25 13 13 25 17Z'/%3E%3Cpath d='M32 0v7M57 32h7M32 57v7M0 32h7'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 48px 48px;
+  background-position: 12px 0;
+  mask-image: linear-gradient(90deg, transparent, #000);
+  opacity: 0;
+  pointer-events: none;
+  content: "";
+
+  transition:
+    opacity 350ms ease,
+    background-position 600ms var(--ease-out);
+}
+
+.trigger::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--disclosure-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+  content: "";
+
+  transition: transform 500ms var(--ease-out);
+}
+
+.title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* Geometric frame around the plus/minus */
+
+.iconFrame {
+  position: relative;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  place-items: center;
+}
+
+.iconFrame::before {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgb(173 132 70 / 45%);
+  background: var(--surface);
+  transform: rotate(0);
+  content: "";
+
+  transition:
+    transform 550ms var(--ease-out),
+    border-color 300ms ease;
+}
+
+.icon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+
+.icon::before,
+.icon::after {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+  content: "";
+
+  transition:
+    transform 450ms var(--ease-out),
+    opacity 250ms ease;
+}
+
+.icon::after {
+  transform: rotate(90deg);
+}
+
+/* Animate intrinsic content height without a fixed maximum. */
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+
+  transition: grid-template-rows 550ms var(--ease-out);
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.content {
+  padding-block: 20px 8px;
+  opacity: 0;
+  transform: translateY(-8px);
+
+  transition:
+    opacity 200ms ease,
+    transform 400ms var(--ease-out);
+}
+
+/* Open state */
+
+.disclosure[data-open="true"] .panel {
+  grid-template-rows: 1fr;
+}
+
+.disclosure[data-open="true"] .content {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 80ms;
+}
+
+.disclosure[data-open="true"] .iconFrame::before {
+  transform: rotate(45deg);
+  border-color: var(--disclosure-gold);
+}
+
+.disclosure[data-open="true"] .icon::after {
+  transform: rotate(0);
+  opacity: 0;
+}
+
+.disclosure[data-open="true"] .trigger::after {
+  transform: scaleX(1);
+}
+
+/* Keyboard focus */
+
+.trigger:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 4px;
+}
+
+.trigger:focus-visible::before {
+  opacity: 0.3;
+  background-position: 0 0;
+}
+
+.trigger:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Pointer interaction */
+
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover::before {
+    opacity: 0.3;
+    background-position: 0 0;
+  }
+
+  .trigger:hover::after {
+    transform: scaleX(1);
+  }
+
+  .trigger:hover .iconFrame::before {
+    border-color: var(--disclosure-gold);
+  }
+}
+
+.trigger:active .icon {
+  transform: scale(0.9);
+}
+
+@media (max-width: 599px) {
+  .trigger {
+    gap: 16px;
+    min-height: 72px;
+  }
+
+  .title {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger::before,
+  .trigger::after,
+  .iconFrame::before,
+  .icon::before,
+  .icon::after,
+  .panel,
+  .content {
+    transition: none;
+  }
+
+  .content,
+  .trigger:active .icon {
+    transform: none;
+  }
+}

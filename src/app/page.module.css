@@ -1,150 +1,1514 @@
 .page {
-  --background: #fafafa;
-  --foreground: #fff;
+  padding-bottom: 80px;
+}
 
-  --text-primary: #000;
-  --text-secondary: #666;
+.page:focus {
+  outline: none;
+}
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+/* Hero */
 
+.hero {
+  overflow: hidden;
+}
+
+.heroInner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  padding-top: clamp(48px, 6vw, 88px);
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 56px;
+}
+
+.eyebrow,
+.sectionLabel {
+  color: var(--brand);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  margin-top: 24px;
+  font-size: clamp(2.75rem, 5.2vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.055;
+  letter-spacing: -0.065em;
+  text-wrap: initial;
+}
+
+.heroRule {
+  width: 44px;
+  height: 3px;
+  margin-block: 28px 22px;
+  background: var(--accent);
+}
+
+.heroDescription {
+  max-width: 490px;
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.8;
+}
+
+/* Lightweight SVG network */
+
+.network {
+  position: relative;
+  align-self: stretch;
   display: flex;
-  flex: 1;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  flex-direction: column;
+  min-width: 0;
+  padding-bottom: 40px;
 }
 
-.main {
+.networkSvg {
+  display: block;
+  width: 112%;
+  max-width: 580px;
+  overflow: visible;
+}
+
+.networkGrid {
+  stroke: var(--foreground);
+  stroke-width: 0.6;
+  opacity: 0.07;
+}
+
+.networkOrbits {
+  stroke: var(--brand);
+  stroke-width: 0.8;
+  opacity: 0.18;
+}
+
+.networkOrbits circle:last-of-type {
+  stroke-dasharray: 3 8;
+}
+
+.networkConnections {
+  stroke: var(--accent);
+  stroke-width: 1.1;
+  opacity: 0.7;
+}
+
+.nodeHalo {
+  fill: var(--brand);
+  opacity: 0.07;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.nodeCore {
+  fill: var(--brand);
+  stroke: var(--background);
+  stroke-width: 2;
+}
+
+.networkCenter circle {
+  fill: var(--background);
+  stroke: var(--brand);
+  stroke-width: 1;
+}
+
+.networkCenter path {
+  stroke: var(--brand);
+  stroke-width: 1.5;
+}
+
+.networkCaption {
+  margin-top: -12px;
+  color: var(--text-muted);
+  font-family: var(--font-label);
+  font-size: 0.625rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* Search */
+
+.searchPanel {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    auto;
+  align-items: end;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-small);
+}
+
+.searchField {
+  min-width: 0;
+}
+
+.searchField label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.searchInputWrap {
+  position: relative;
   display: flex;
-  flex: 1;
+  align-items: center;
+}
+
+.searchInputWrap > svg {
+  position: absolute;
+  left: 14px;
+  color: var(--brand);
+  pointer-events: none;
+}
+
+.searchInputWrap input,
+.searchField select {
   width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+  min-height: 52px;
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  background-color: var(--surface);
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.4;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
 }
 
-.intro {
+.searchInputWrap input {
+  padding: 13px 14px 13px 44px;
+}
+
+.searchField select {
+  appearance: none;
+  padding: 13px 40px 13px 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23182b2a' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+
+.searchInputWrap input:focus,
+.searchField select:focus {
+  border-color: var(--brand);
+  background-color: #fcfdfb;
+}
+
+.searchButton {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 52px;
+  overflow: hidden;
+  padding: 14px 22px;
+  border: 1px solid var(--brand);
+  border-radius: 0;
+  background: var(--brand);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.searchButton::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  transform: translateX(-101%);
+  background: var(--brand-hover);
+  content: "";
+  transition: transform 360ms var(--ease-out);
+}
+
+.searchButton svg {
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.searchButton:focus-visible::before {
+  transform: translateX(0);
+}
+
+.searchButton:active svg {
+  transform: translateX(2px);
+}
+
+/* Sector shortcuts */
+
+.sectorLinks {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 0;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--foreground);
+}
+
+.sectorLinks a {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: color var(--duration-fast) ease;
+}
+
+.sectorLinks a + a {
+  border-left: 1px solid var(--border-strong);
+}
+
+.sectorLinks a::after {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 20px;
+  height: 2px;
+  transform: translateX(-50%) scaleX(0);
+  background: var(--accent);
+  content: "";
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.sectorLinks a:focus-visible::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* Section headings */
+
+.companiesSection,
+.opportunitiesSection {
+  padding-top: clamp(56px, 7vw, 96px);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.sectionHeading h2,
+.joinSection h2 {
+  margin-top: 12px;
+  font-size: clamp(1.875rem, 3.1vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.textLink {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--brand);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.textLink::after {
+  position: absolute;
+  right: 32px;
+  bottom: 5px;
+  left: 0;
+  height: 1px;
+  background: var(--accent);
+  content: "";
+}
+
+.textLink svg {
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+/* Company profiles */
+
+.companyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
+.companyCard {
+  position: relative;
   display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(22px, 2.5vw, 32px);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition:
+    border-color var(--duration-normal) ease,
+    box-shadow var(--duration-normal) ease,
+    transform var(--duration-normal) var(--ease-out);
+}
+
+.companyCard::before {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  left: -1px;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--brand);
+  content: "";
+  transition: transform 360ms var(--ease-out);
+}
+
+.companyTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
   gap: 16px;
-  font-size: 14px;
+  margin-bottom: 28px;
 }
 
-.ctas a {
-  display: flex;
-  justify-content: center;
+.companyMonogram {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border: 1px solid #d9e3dc;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.companyMonogram[data-variant="1"] {
+  border-color: #e8d8c9;
+  background: #f3e9df;
+  color: #865733;
+}
+
+.companyMonogram[data-variant="2"] {
+  border-color: #d8dfe4;
+  background: #eaf0f3;
+  color: #345968;
+}
+
+.demoBadge {
+  display: inline-flex;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
+  align-self: flex-start;
+  padding: 4px 7px;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--font-label);
+  font-size: 0.5625rem;
   font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.companySector {
+  margin-bottom: 10px;
+  color: var(--brand);
+  font-family: var(--font-label);
+  font-size: 0.625rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.companyCard h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
 
-/* Enable hover only on non-touch devices */
+.companyCity {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+
+.companyDescription {
+  margin-block: 20px 28px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.companyLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--brand);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.companyLink svg {
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.companyCard:focus-within {
+  border-color: var(--brand);
+}
+
+.companyCard:focus-within::before {
+  transform: scaleX(1);
+}
+
+.sampleNote {
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+/* Opportunities */
+
+.opportunityList {
+  border-top: 1px solid var(--foreground);
+}
+
+.opportunityRow {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) 120px;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 20px;
+  border-bottom: 1px solid var(--border-strong);
+  transition: background-color var(--duration-normal) ease;
+}
+
+.opportunityType {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.opportunityContent {
+  min-width: 0;
+}
+
+.opportunityContent h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.opportunityContent h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+}
+
+.opportunityArrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--brand);
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.opportunityContent p {
+  max-width: 580px;
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+
+.opportunityCity {
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  text-align: right;
+}
+
+.opportunityRow:focus-within {
+  background: var(--surface);
+}
+
+/* Closing invitation */
+
+.joinSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 40px;
+  margin-top: clamp(64px, 8vw, 112px);
+  padding-block: 40px;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.joinSection h2 {
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+}
+
+.joinDescription {
+  max-width: 620px;
+  margin-top: 16px;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.joinLink {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 56px;
+  overflow: hidden;
+  padding: 16px 22px;
+  border: 1px solid var(--brand);
+  color: var(--brand);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  transition: color var(--duration-normal) ease;
+}
+
+.joinLink::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  transform: translateY(101%);
+  background: var(--brand);
+  content: "";
+  transition: transform 360ms var(--ease-out);
+}
+
+.joinLink svg {
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.joinLink:focus-visible {
+  color: #ffffff;
+}
+
+.joinLink:focus-visible::before {
+  transform: translateY(0);
+}
+
+/* Pointer interactions */
+
 @media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+  .searchButton:hover::before {
+    transform: translateX(0);
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+  .searchButton:hover svg,
+  .textLink:hover svg {
+    transform: translateX(3px);
+  }
+
+  .sectorLinks a:hover {
+    color: var(--brand);
+  }
+
+  .sectorLinks a:hover::after {
+    transform: translateX(-50%) scaleX(1);
+  }
+
+  .companyCard:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .companyCard:hover::before {
+    transform: scaleX(1);
+  }
+
+  .companyLink:hover svg {
+    transform: translate(3px, -3px);
+  }
+
+  .opportunityRow:hover {
+    background: var(--surface);
+  }
+
+  .opportunityContent a:hover .opportunityArrow {
+    transform: translate(3px, -3px);
+  }
+
+  .joinLink:hover {
+    color: #ffffff;
+  }
+
+  .joinLink:hover::before {
+    transform: translateY(0);
+  }
+
+  .joinLink:hover svg {
+    transform: translate(2px, -2px);
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
+/* Entrance motion and slow network pulses */
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
   }
 
-  .intro {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes traceNetwork {
+  from {
+    stroke-dashoffset: 1800;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes nodePulse {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 0.14;
+    transform: scale(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroCopy {
+    animation: arrive 700ms var(--ease-out) both;
+  }
+
+  .searchPanel {
+    animation: arrive 700ms var(--ease-out) 120ms both;
+  }
+
+  .networkConnections {
+    stroke-dasharray: 1800;
+    animation: traceNetwork 2200ms var(--ease-out) both;
+  }
+
+  .nodeHalo {
+    animation: nodePulse 5s ease-in-out infinite;
+    animation-delay: var(--node-delay, 0ms);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1099px) {
+  .searchPanel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .searchButton {
+    grid-column: 1 / -1;
+    justify-self: end;
+    min-width: 180px;
+  }
+
+  .companyGrid {
     gap: 16px;
   }
 
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+  .opportunityRow {
+    grid-template-columns: 140px minmax(0, 1fr) 100px;
+    gap: 20px;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
+@media (max-width: 767px) {
   .page {
-    --background: #000;
-    --foreground: #000;
+    padding-bottom: 48px;
+  }
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 40px;
+  }
 
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .heroCopy {
+    max-width: 600px;
+    padding-bottom: 32px;
+  }
+
+  .heroTitle {
+    max-width: 560px;
+    font-size: clamp(2.75rem, 7.6vw, 3.75rem);
+  }
+
+  .network {
+    align-self: auto;
+    height: 220px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    padding: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .networkSvg {
+    width: 380px;
+    max-width: none;
+    flex-shrink: 0;
+  }
+
+  .networkCaption {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    margin: 0;
+    padding: 5px;
+    background: var(--background);
+    font-size: 0.5625rem;
+  }
+
+  .searchPanel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+    padding: 20px;
+  }
+
+  .searchField:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .searchButton {
+    justify-self: stretch;
+  }
+
+  .sectorLinks {
+    justify-content: flex-start;
+    gap: 4px 8px;
+    padding-block: 16px;
+  }
+
+  .sectorLinks a {
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    padding-inline: 10px;
+    font-size: 0.75rem;
+  }
+
+  .sectorLinks a + a {
+    border-left: 0;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .companyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .companyCard {
+    padding: 24px;
+  }
+
+  .companyTop {
+    margin-bottom: 22px;
+  }
+
+  .companyCard h3 {
+    font-size: 1.5rem;
+  }
+
+  .companyDescription {
+    max-width: 520px;
+  }
+
+  .opportunityRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 14px;
+    padding: 24px 0;
+  }
+
+  .opportunityType {
+    grid-column: 1;
+    grid-row: 1;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .opportunityCity {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .opportunityContent {
+    grid-column: 1 / -1;
+  }
+
+  .joinSection {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-block: 32px;
+  }
+
+  .joinLink {
+    justify-self: start;
   }
 }
 
-.code {
-  font-family: var(--font-geist-mono);
-  font-size: 0.9em;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
+/* Small phones */
+
+@media (max-width: 399px) {
+  .eyebrow {
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+  }
+
+  .heroTitle {
+    font-size: 2.5rem;
+  }
+
+  .searchPanel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .searchField,
+  .searchButton {
+    grid-column: 1;
+  }
+
+  .opportunityRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .opportunityCity {
+    grid-column: 1;
+    grid-row: 3;
+    text-align: left;
+  }
+
+  .opportunityContent {
+    grid-row: 2;
+  }
+
+  .joinLink {
+    width: 100%;
+    gap: 12px;
+  }
+}
+
+/* Keep all interactions usable without motion. */
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .companyCard:hover,
+  .companyLink:hover svg,
+  .searchButton:hover svg,
+  .textLink:hover svg,
+  .opportunityContent a:hover .opportunityArrow,
+  .joinLink:hover svg {
+    transform: none;
+  }
+}
+
+/* Map illustration */
+
+.network {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.networkSvg {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  flex-shrink: 0;
+  overflow: visible;
+  transform: none;
+}
+
+.networkConnections {
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0.75;
+}
+
+.nodeCore {
+  fill: var(--brand);
+  stroke: var(--background);
+  stroke-width: 1.4;
+}
+
+.nodeHalo {
+  fill: var(--brand);
+}
+
+/* Give the illustration more of the hero's width. */
+@media (min-width: 1200px) {
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+
+  .network {
+    padding-bottom: 12px;
+  }
+
+  .networkSvg {
+    width: calc(100% + 160px);
+    transform: translateX(-24px);
+  }
+}
+
+/* Keep the full pattern inside narrower screens. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .heroInner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .networkSvg {
+    width: 110%;
+  }
+}
+
+@media (max-width: 767px) {
+  .network {
+    height: auto;
+    margin-block: -8px 20px;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+  }
+
+  .networkSvg {
+    width: min(100%, 520px);
+    max-width: 100%;
+    height: auto;
+    transform: none;
+  }
+}
+
+@media (max-width: 399px) {
+  .network {
+    margin-block: 0 16px;
+  }
+}
+/* Homepage interaction details */
+
+.page {
+  --interaction-gold: #b58a49;
+  --interaction-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none'%3E%3Cg stroke='%23E6C58E' stroke-width='.8'%3E%3Cpath d='M32 7 39 17 51 13 47 25 57 32 47 39 51 51 39 47 32 57 25 47 13 51 17 39 7 32 17 25 13 13 25 17Z'/%3E%3Cpath d='M32 0v7M57 32h7M32 57v7M0 32h7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Search and membership buttons */
+
+.searchButton,
+.joinLink {
+  isolation: isolate;
+  transition:
+    color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 350ms ease,
+    transform 300ms var(--ease-out);
+}
+
+.searchButton::after,
+.joinLink::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: var(--interaction-pattern);
+  background-size: 48px 48px;
+  background-repeat: repeat;
+  mask-image: linear-gradient(90deg, transparent 20%, #000);
+  opacity: 0;
+  transform: translateX(18px);
+  pointer-events: none;
+  content: "";
+
+  transition:
+    opacity 400ms ease,
+    transform 650ms var(--ease-out);
+}
+
+.searchButton > svg,
+.joinLink > svg {
+  box-sizing: content-box;
+  padding: 5px;
+  margin-block: -5px;
+  border: 1px solid transparent;
+
+  transition:
+    transform 350ms var(--ease-out),
+    border-color 300ms ease,
+    color 300ms ease;
+}
+
+.searchButton:is(:hover, :focus-visible)::after,
+.joinLink:is(:hover, :focus-visible)::after {
+  opacity: 0.3;
+  transform: translateX(0);
+}
+
+/* Company cards: four corners extend into a fine frame. */
+
+.companyCard {
+  isolation: isolate;
+}
+
+.companyCard::after {
+  position: absolute;
+  inset: 7px;
+  background:
+    linear-gradient(var(--interaction-gold), var(--interaction-gold)) left top,
+    linear-gradient(var(--interaction-gold), var(--interaction-gold)) left top,
+    linear-gradient(var(--interaction-gold), var(--interaction-gold)) right
+      bottom,
+    linear-gradient(var(--interaction-gold), var(--interaction-gold)) right
+      bottom;
+
+  background-size:
+    0 1px,
+    1px 0,
+    0 1px,
+    1px 0;
+
+  background-repeat: no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  content: "";
+
+  transition:
+    background-size 550ms var(--ease-out),
+    opacity 250ms ease;
+}
+
+.companyMonogram {
+  transition:
+    transform 500ms var(--ease-out),
+    border-color 300ms ease,
+    box-shadow 400ms ease;
+}
+
+.companyCard:focus-within::after {
+  background-size:
+    32px 1px,
+    1px 32px,
+    32px 1px,
+    1px 32px;
+  opacity: 0.8;
+}
+
+/* A second line draws across the profile link. */
+
+.companyLink {
+  position: relative;
+}
+
+.companyLink::before {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--interaction-gold);
+  pointer-events: none;
+  content: "";
+  transition: transform 550ms var(--ease-out);
+}
+
+.companyLink:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Section links */
+
+.textLink::after {
+  height: 2px;
+  background: var(--interaction-gold);
+  transform: scaleX(0.25);
+  transform-origin: left;
+  transition: transform 450ms var(--ease-out);
+}
+
+.textLink:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Sector shortcuts */
+
+.sectorLinks a {
+  transition:
+    color 200ms ease,
+    background-color 300ms ease;
+}
+
+.sectorLinks a::after {
+  width: 32px;
+  height: 2px;
+  background: var(--interaction-gold);
+}
+
+.sectorLinks a:focus-visible {
+  background: var(--brand-soft);
+}
+
+/* Opportunity rows */
+
+.opportunityRow {
+  position: relative;
+}
+
+.opportunityRow::before {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 0;
+  width: 2px;
+  transform: scaleY(0);
+  transform-origin: center;
+  background: var(--interaction-gold);
+  pointer-events: none;
+  content: "";
+  transition: transform 450ms var(--ease-out);
+}
+
+.opportunityRow:focus-within::before {
+  transform: scaleY(1);
+}
+
+.opportunityContent h3 a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+
+  transition:
+    color 250ms ease,
+    text-decoration-color 300ms ease;
+}
+
+.opportunityContent h3 a:focus-visible {
+  color: var(--brand);
+  text-decoration-color: var(--interaction-gold);
+}
+
+/* Mouse and trackpad */
+
+@media (hover: hover) and (pointer: fine) {
+  .searchButton:hover,
+  .joinLink:hover {
+    transform: translateY(-2px);
+    border-color: var(--interaction-gold);
+    box-shadow: 0 7px 18px rgb(7 94 88 / 12%);
+  }
+
+  .searchButton:hover > svg,
+  .joinLink:hover > svg {
+    border-color: rgb(230 197 142 / 55%);
+    color: #e6c58e;
+  }
+
+  .companyCard:hover::after {
+    background-size:
+      32px 1px,
+      1px 32px,
+      32px 1px,
+      1px 32px;
+    opacity: 0.8;
+  }
+
+  .companyCard:hover .companyMonogram {
+    transform: translateY(-2px) rotate(-3deg);
+    border-color: var(--interaction-gold);
+    box-shadow: 3px 3px 0 rgb(181 138 73 / 12%);
+  }
+
+  .companyCard:hover .companyLink::before,
+  .textLink:hover::after {
+    transform: scaleX(1);
+  }
+
+  .sectorLinks a:hover {
+    background: var(--brand-soft);
+  }
+
+  .opportunityRow:hover::before {
+    transform: scaleY(1);
+  }
+
+  .opportunityContent h3 a:hover {
+    color: var(--brand);
+    text-decoration-color: var(--interaction-gold);
+  }
+}
+
+/* Press feedback also works on touchscreens. */
+
+.searchButton:active,
+.joinLink:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 10%);
+}
+
+/* Keep the decoration, remove movement. */
+
+@media (prefers-reduced-motion: reduce) {
+  .searchButton,
+  .joinLink,
+  .searchButton::after,
+  .joinLink::after,
+  .searchButton > svg,
+  .joinLink > svg,
+  .companyCard::after,
+  .companyMonogram,
+  .companyLink::before,
+  .textLink::after,
+  .sectorLinks a,
+  .opportunityRow::before,
+  .opportunityContent h3 a {
+    transition: none;
+  }
+
+  .searchButton:hover,
+  .searchButton:active,
+  .joinLink:hover,
+  .joinLink:active,
+  .companyCard:hover .companyMonogram {
+    transform: none;
+  }
+}
+
+/* Moroccan detailing for homepage company cards */
+
+.companyCard {
+  --card-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none'%3E%3Cg stroke='%23AD8446' stroke-width='.85'%3E%3Cpath d='M32 7 39 17 51 13 47 25 57 32 47 39 51 51 39 47 32 57 25 47 13 51 17 39 7 32 17 25 13 13 25 17Z'/%3E%3Cpath d='M32 0v7M57 32h7M32 57v7M0 32h7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Replace the earlier top stripe with a patterned corner. */
+.companyCard::before {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: auto;
+  left: auto;
+  width: 180px;
+  height: 160px;
+
+  background: var(--card-pattern) repeat;
+  background-size: 56px 56px;
+
+  mask-image: linear-gradient(
+    225deg,
+    #000 5%,
+    rgb(0 0 0 / 70%) 60%,
+    transparent 78%
+  );
+
+  opacity: 0;
+  transform: none;
+  pointer-events: none;
+
+  transition:
+    opacity 500ms ease,
+    background-position 700ms var(--ease-out);
+}
+
+/* Keep every piece of content above the decoration. */
+.companyCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.companyTop {
+  align-items: center;
+  min-height: 90px;
+}
+
+/* The monogram becomes a small geometric seal. */
+.companyMonogram {
+  position: relative;
+  isolation: isolate;
+  width: 80px;
+  height: 80px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 2.5rem;
+}
+
+.companyMonogram[data-variant="1"],
+.companyMonogram[data-variant="2"] {
+  border: 0;
+  background: transparent;
+}
+
+/* Eight-point outline, drawn as a vector background. */
+.companyMonogram::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none'%3E%3Cpath d='M40 3 51 14 66 14 66 29 77 40 66 51 66 66 51 66 40 77 29 66 14 66 14 51 3 40 14 29 14 14 29 14Z' fill='%23F5F4EF' stroke='%23AD8446' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  content: "";
+
+  transition: transform 650ms var(--ease-out);
+}
+
+/* Smaller inset frame gives the seal some depth. */
+.companyMonogram::after {
+  position: absolute;
+  z-index: -1;
+  inset: 20px;
+  border: 1px solid rgb(173 132 70 / 22%);
+  transform: rotate(45deg);
+  content: "";
+
+  transition:
+    border-color 350ms ease,
+    transform 650ms var(--ease-out);
+}
+
+.companyCard .demoBadge {
+  background: var(--surface);
+}
+
+/* Keyboard focus receives the same decoration. */
+.companyCard:focus-within::before {
+  opacity: 0.52;
+  background-position: -8px 8px;
+  transform: none;
+}
+
+.companyCard:focus-within .companyMonogram::before {
+  transform: rotate(45deg);
+}
+
+.companyCard:focus-within .companyMonogram::after {
+  border-color: rgb(173 132 70 / 55%);
+  transform: rotate(135deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .companyCard:hover::before {
+    opacity: 0.52;
+    background-position: -8px 8px;
+    transform: none;
+  }
+
+  /* Keep the letter upright while its surrounding frame rotates. */
+  .companyCard:hover .companyMonogram {
+    transform: translateY(-2px);
+    box-shadow: none;
+  }
+
+  .companyCard:hover .companyMonogram::before {
+    transform: rotate(45deg);
+  }
+
+  .companyCard:hover .companyMonogram::after {
+    border-color: rgb(173 132 70 / 55%);
+    transform: rotate(135deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .companyCard::before,
+  .companyMonogram::before,
+  .companyMonogram::after {
+    transition: none;
+  }
+
+  .companyCard:hover .companyMonogram,
+  .companyCard:focus-within .companyMonogram {
+    transform: none;
+  }
+
+  .companyCard:hover .companyMonogram::before,
+  .companyCard:focus-within .companyMonogram::before {
+    transform: none;
+  }
+
+  .companyCard:hover .companyMonogram::after,
+  .companyCard:focus-within .companyMonogram::after {
+    transform: rotate(45deg);
+  }
+}
+
+/* Allow custom search menus to extend below the hero. */
+.hero {
+  overflow: visible;
 }

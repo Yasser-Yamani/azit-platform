@@ -1,0 +1,690 @@
+.header {
+  position: relative;
+  z-index: 50;
+  background: var(--background);
+}
+
+.demoBar {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+
+.demoText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding-block: 9px;
+  color: var(--text-secondary);
+  font-family: var(--font-label);
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.07em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.demoSeparator {
+  color: var(--accent);
+}
+
+.navigation {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 100px;
+  border-bottom: 1px solid var(--foreground);
+}
+
+.brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 20px;
+  padding-block: 12px;
+}
+
+.wordmark {
+  color: var(--foreground);
+  font-size: 2.625rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.075em;
+}
+
+.brandDivider {
+  width: 1px;
+  height: 32px;
+  background: var(--border-strong);
+}
+
+.brandDescription {
+  max-width: 100px;
+  font-family: var(--font-label);
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink,
+.signIn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color var(--duration-fast) ease;
+}
+
+.navLink::after,
+.signIn::after {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--accent);
+  content: "";
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.navLink[aria-current="page"],
+.signIn[aria-current="page"] {
+  color: var(--brand);
+}
+
+.navLink[aria-current="page"]::after,
+.signIn[aria-current="page"]::after,
+.navLink:focus-visible::after,
+.signIn:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-left: 28px;
+  border-left: 1px solid var(--border-strong);
+}
+
+/* Directional fill stays behind the label and arrow. */
+.joinButton {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 48px;
+  overflow: hidden;
+  padding: 13px 18px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: border-color var(--duration-normal) ease;
+}
+
+.joinButton::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  transform: translateX(-101%);
+  background: var(--brand-hover);
+  content: "";
+  transition: transform 360ms var(--ease-out);
+}
+
+.joinButton svg {
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.joinButton:focus-visible::before {
+  transform: translateX(0);
+}
+
+.joinButton:active svg {
+  transform: translateX(2px);
+}
+
+.menuToggle {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navLink:hover,
+  .signIn:hover {
+    color: var(--brand);
+  }
+
+  .navLink:hover::after,
+  .signIn:hover::after {
+    transform: scaleX(1);
+  }
+
+  .joinButton:hover {
+    border-color: var(--brand-hover);
+  }
+
+  .joinButton:hover::before {
+    transform: translateX(0);
+  }
+
+  .joinButton:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1199px) {
+  .brand {
+    gap: 14px;
+  }
+
+  .brandDescription {
+    max-width: 80px;
+    font-size: 0.5625rem;
+  }
+
+  .menu,
+  .navList,
+  .actions {
+    gap: 16px;
+  }
+
+  .actions {
+    padding-left: 16px;
+  }
+
+  .joinButton {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 959px) {
+  .navigation {
+    min-height: 84px;
+  }
+
+  .wordmark {
+    font-size: 2.25rem;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 96px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--foreground);
+  }
+
+  .menuToggleLabel {
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .menuIcon {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 14px;
+  }
+
+  .menuIcon span {
+    position: absolute;
+    left: 0;
+    width: 18px;
+    height: 1.5px;
+    background: currentColor;
+    transition:
+      transform var(--duration-normal) var(--ease-out),
+      top var(--duration-normal) var(--ease-out);
+  }
+
+  .menuIcon span:first-child {
+    top: 3px;
+  }
+
+  .menuIcon span:last-child {
+    top: 10px;
+  }
+
+  .menuToggle[aria-expanded="true"] .menuIcon span:first-child {
+    top: 6px;
+    transform: rotate(45deg);
+  }
+
+  .menuToggle[aria-expanded="true"] .menuIcon span:last-child {
+    top: 6px;
+    transform: rotate(-45deg);
+  }
+
+  /*
+   * Visibility also removes closed links from keyboard navigation.
+   * No delayed visibility change when closing.
+   */
+  .menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    max-height: calc(100dvh - 160px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 24px 24px;
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--brand);
+    background: var(--background);
+    box-shadow: var(--shadow-panel);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition:
+      opacity 180ms ease,
+      transform var(--duration-normal) var(--ease-out);
+  }
+
+  .menu[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .navList {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .navList li {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .navLink {
+    display: flex;
+    min-height: 56px;
+    padding-block: 16px;
+    font-size: 0.9375rem;
+  }
+
+  .navLink::after {
+    right: auto;
+    bottom: 10px;
+    width: 24px;
+  }
+
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 0 0;
+    border-left: 0;
+  }
+
+  .signIn {
+    align-self: flex-start;
+    font-size: 0.875rem;
+  }
+
+  .joinButton {
+    justify-content: space-between;
+    min-height: 52px;
+    padding-inline: 18px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .demoText {
+    gap: 2px 8px;
+    font-size: 0.5625rem;
+    letter-spacing: 0.025em;
+  }
+
+  .navigation {
+    gap: 12px;
+    min-height: 76px;
+  }
+
+  .brand {
+    gap: 12px;
+  }
+
+  .brandDescription,
+  .brandDivider {
+    display: none;
+  }
+
+  .menu {
+    padding-inline: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink,
+  .signIn,
+  .navLink::after,
+  .signIn::after,
+  .joinButton,
+  .joinButton::before,
+  .joinButton svg,
+  .menuIcon span,
+  .menu {
+    transition: none;
+  }
+}
+
+/* Moroccan geometric button treatment */
+
+.joinButton {
+  --button-gold: #e6c58e;
+
+  position: relative;
+  isolation: isolate;
+  gap: 16px;
+  min-height: 50px;
+  overflow: hidden;
+  padding: 14px 20px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #ffffff;
+
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 5%),
+    0 2px 0 #043d39;
+
+  transition:
+    transform 220ms var(--ease-out),
+    border-color 220ms ease,
+    box-shadow 300ms ease;
+}
+
+/* Dark enamel sweeps beneath the pattern. */
+.joinButton::before {
+  position: absolute;
+  z-index: -2;
+  inset: -1px;
+  background: #103b37;
+  transform: translateX(-102%) skewX(-12deg);
+  transform-origin: center;
+  transition: transform 650ms var(--ease-out);
+}
+
+/* Eight-point geometry and fine joining lines. */
+.joinButton::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none'%3E%3Cg stroke='%23E6C58E' stroke-width='.75'%3E%3Cpath d='M32 7 39 17 51 13 47 25 57 32 47 39 51 51 39 47 32 57 25 47 13 51 17 39 7 32 17 25 13 13 25 17Z'/%3E%3Cpath d='M32 0v7M57 32h7M32 57v7M0 32h7'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 56px 56px;
+
+  /* The lettering stays on a quiet, dark surface. */
+  mask-image: linear-gradient(
+    90deg,
+    transparent 10%,
+    rgb(0 0 0 / 18%) 45%,
+    #000 100%
+  );
+
+  opacity: 0;
+  transform: translateX(14px);
+  pointer-events: none;
+  content: "";
+
+  transition:
+    opacity 450ms ease,
+    transform 750ms var(--ease-out);
+}
+
+.joinButton > span {
+  position: relative;
+  transition: transform 350ms var(--ease-out);
+}
+
+/* The arrow sits in a small engraved frame. */
+.joinButton > svg {
+  position: relative;
+  box-sizing: content-box;
+  width: 18px;
+  height: 18px;
+  padding: 5px;
+  margin: -5px -5px -5px 0;
+  border: 1px solid rgb(230 197 142 / 30%);
+  color: var(--button-gold);
+
+  transition:
+    transform 400ms var(--ease-out),
+    border-color 300ms ease,
+    background-color 300ms ease;
+}
+
+/* Keyboard users receive the same reveal. */
+.joinButton:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 5px;
+  border-color: #b68b50;
+}
+
+.joinButton:focus-visible::before {
+  transform: translateX(0) skewX(0);
+}
+
+.joinButton:focus-visible::after {
+  opacity: 0.38;
+  transform: translateX(0);
+}
+
+.joinButton:focus-visible > svg {
+  border-color: var(--button-gold);
+  background: rgb(230 197 142 / 8%);
+}
+
+/* Hover only on devices with a precise pointer. */
+@media (hover: hover) and (pointer: fine) {
+  .joinButton:hover {
+    transform: translateY(-2px);
+    border-color: #b68b50;
+
+    box-shadow:
+      inset 0 0 0 1px rgb(230 197 142 / 12%),
+      0 4px 0 #043d39,
+      0 10px 22px rgb(7 94 88 / 12%);
+  }
+
+  .joinButton:hover::before {
+    transform: translateX(0) skewX(0);
+  }
+
+  .joinButton:hover::after {
+    opacity: 0.38;
+    transform: translateX(0);
+  }
+
+  .joinButton:hover > span {
+    transform: translateX(-2px);
+  }
+
+  .joinButton:hover > svg {
+    transform: translateX(2px);
+    border-color: var(--button-gold);
+    background: rgb(230 197 142 / 8%);
+  }
+}
+
+/* A short, physical press on mouse and touch. */
+.joinButton:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 4px rgb(0 0 0 / 15%),
+    0 1px 0 #043d39;
+}
+
+.joinButton:active::before {
+  transform: translateX(0) skewX(0);
+}
+
+.joinButton:active::after {
+  opacity: 0.38;
+  transform: translateX(0);
+}
+
+.joinButton:active > span,
+.joinButton:active > svg {
+  transform: none;
+}
+
+/* Keep the header comfortable at narrower desktop widths. */
+@media (min-width: 960px) and (max-width: 1199px) {
+  .joinButton {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 959px) {
+  .joinButton {
+    min-height: 56px;
+    padding-inline: 18px;
+  }
+}
+
+/* Retain the gold treatment without movement. */
+@media (prefers-reduced-motion: reduce) {
+  .joinButton,
+  .joinButton::before,
+  .joinButton::after,
+  .joinButton > span,
+  .joinButton > svg {
+    transition: none;
+  }
+
+  .joinButton:hover,
+  .joinButton:active,
+  .joinButton:hover > span,
+  .joinButton:hover > svg,
+  .joinButton:active > span,
+  .joinButton:active > svg {
+    transform: none;
+  }
+}
+
+/* A gold reflection passes over the revealed geometry. */
+.joinButton::after {
+  background-image:
+    linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 234 191 / 8%) 40%,
+      rgb(255 234 191 / 48%) 49%,
+      rgb(255 234 191 / 12%) 56%,
+      transparent 68%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none'%3E%3Cg stroke='%23E6C58E' stroke-width='.75'%3E%3Cpath d='M32 7 39 17 51 13 47 25 57 32 47 39 51 51 39 47 32 57 25 47 13 51 17 39 7 32 17 25 13 13 25 17Z'/%3E%3Cpath d='M32 0v7M57 32h7M32 57v7M0 32h7'/%3E%3C/g%3E%3C/svg%3E");
+
+  background-size:
+    65% 100%,
+    56px 56px;
+
+  background-repeat: no-repeat, repeat;
+
+  background-position:
+    -200% 0,
+    0 0;
+}
+
+/* Sweep once, then leave the patterned surface in place. */
+@keyframes azitGoldReflection {
+  from {
+    background-position:
+      -200% 0,
+      0 0;
+  }
+
+  to {
+    background-position:
+      400% 0,
+      0 0;
+  }
+}
+
+/* Draw the existing arrow without moving the button label. */
+@keyframes azitArrowDraw {
+  0% {
+    stroke-dashoffset: 50;
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .joinButton:focus-visible::after {
+    animation: azitGoldReflection 950ms var(--ease-out) 100ms both;
+  }
+
+  .joinButton:focus-visible > svg path {
+    stroke-dasharray: 50;
+    animation: azitArrowDraw 550ms var(--ease-out) both;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .joinButton:hover::after {
+    animation: azitGoldReflection 950ms var(--ease-out) 100ms both;
+  }
+
+  .joinButton:hover > svg path {
+    stroke-dasharray: 50;
+    animation: azitArrowDraw 550ms var(--ease-out) both;
+  }
+}
